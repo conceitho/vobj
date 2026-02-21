@@ -27,7 +27,7 @@ func TestCellNumber_Formatted(t *testing.T) {
 	assert.Equal(t, "(11) 99280-8976", number.Formatted(), "Número formatado deve ser (11) 99280-8976")
 }
 
-func TestNewInvalidCellNumber(t *testing.T) {
+func TestNewCellNumber_WhenCellNumberIsInvalid(t *testing.T) {
 	number, err := vobj.NewCellNumber("")
 	assert.Empty(t, number)
 	assert.NotNil(t, err)

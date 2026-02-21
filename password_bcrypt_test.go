@@ -27,14 +27,14 @@ func TestRestoreBcrypt(t *testing.T) {
 	assert.True(t, isEqual, "Senha não corresponde ao texto plano")
 }
 
-func TestInvalidBcryptEmptyPassword(t *testing.T) {
+func TestNewBcrypt_WhenPasswordIsEmpty(t *testing.T) {
 	pass, err := vobj.NewBcrypt("")
 	assert.NotNil(t, err)
 	assert.Empty(t, pass)
 	assert.Equal(t, "senha está vazia", err.Error())
 }
 
-func TestInvalidBcryptEmptyHash(t *testing.T) {
+func TestRestoreBcrypt_WhenHashIsEmpty(t *testing.T) {
 	pass, err := vobj.RestoreBcrypt("")
 	assert.NotNil(t, err)
 	assert.Empty(t, pass)
