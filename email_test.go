@@ -15,8 +15,14 @@ func TestNewEmail(t *testing.T) {
 	assert.Equal(t, expected, email.String(), "Email deve ser igual ao valor fornecido")
 }
 
-func TestInvalidateEmail(t *testing.T) {
+func TestNewEmail_WhenEmailIsInvalid(t *testing.T) {
 	email, err := vobj.NewEmail("teste@teste")
+	assert.NotNil(t, err)
+	assert.Empty(t, email)
+}
+
+func TestNewEmail_WhenEmailIsEmpty(t *testing.T) {
+	email, err := vobj.NewEmail("")
 	assert.NotNil(t, err)
 	assert.Empty(t, email)
 }

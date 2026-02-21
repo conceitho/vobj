@@ -30,14 +30,14 @@ func TestRestoreMD5(t *testing.T) {
 	assert.True(t, isEqual, "Senha não corresponde ao texto plano")
 }
 
-func TestInvalidMD5EmptyPassword(t *testing.T) {
+func TestNewMD5_WhenPasswordIsEmpty(t *testing.T) {
 	pass, err := vobj.NewMD5("")
 	assert.NotNil(t, err)
 	assert.Empty(t, pass)
 	assert.Equal(t, "senha está vazia", err.Error())
 }
 
-func TestInvalidMD5EmptyHash(t *testing.T) {
+func TestRestoreMD5_WhenHashIsEmpty(t *testing.T) {
 	pass, err := vobj.RestoreMD5("")
 	assert.NotNil(t, err)
 	assert.Empty(t, pass)
