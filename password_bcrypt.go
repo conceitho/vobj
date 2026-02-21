@@ -13,7 +13,7 @@ type bcryptPassword struct {
 
 // NewBcrypt cria um novo Value Object Password a partir de uma senha em texto plano.
 // Ele gera o hash automaticamente.
-func NewBcrypt(plainText string) (bcryptPassword, error) {
+func NewBcrypt(plainText string) (Password, error) {
 	if len(plainText) == 0 {
 		return bcryptPassword{}, errors.New("senha está vazia")
 	}
@@ -27,7 +27,7 @@ func NewBcrypt(plainText string) (bcryptPassword, error) {
 
 // RestoreBcrypt cria um Value Object Password a partir de um hash já existente (do banco de dados).
 // Não há validação aqui, pois confiamos que o hash no banco é válido.
-func RestoreBcrypt(existingHash string) (bcryptPassword, error) {
+func RestoreBcrypt(existingHash string) (Password, error) {
 	if len(existingHash) == 0 {
 		return bcryptPassword{}, errors.New("hash está vazio")
 	}

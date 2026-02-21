@@ -14,7 +14,7 @@ type mD5Password struct {
 
 // NewMD5 cria um novo Value Object Password a partir de uma senha em texto plano.
 // Ele gera o hash automaticamente.
-func NewMD5(plainText string) (mD5Password, error) {
+func NewMD5(plainText string) (Password, error) {
 	if len(plainText) == 0 {
 		return mD5Password{}, errors.New("senha está vazia")
 	}
@@ -27,7 +27,7 @@ func NewMD5(plainText string) (mD5Password, error) {
 
 // RestoreMD5Password cria um Value Object Password a partir de um hash já existente (do banco de dados).
 // Não há validação aqui, pois confiamos que o hash no banco é válido.
-func RestoreMD5(existingHash string) (mD5Password, error) {
+func RestoreMD5(existingHash string) (Password, error) {
 	if len(existingHash) == 0 {
 		return mD5Password{}, errors.New("hash está vazio")
 	}
